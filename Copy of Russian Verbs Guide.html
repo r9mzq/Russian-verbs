@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول الأفعال الروسية التفاعلي</title>
+<style>
+    :root {
+        --mind-color: #3f51b5;
+        --hearing-color: #ff9800;
+        --sight-color: #03a9f4;
+        --smell-color: #9c27b0;
+        --taste-color: #e91e63;
+        --touch-color: #009688;
+        --emotions-color: #ff5722;
+        --review-color: #ffeb3b;
+    }
+    
+    body {
+        font-family: 'Calibri', 'Arial', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        direction: rtl;
+    }
+    
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    
+    h1 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .container {
+        overflow-x: auto;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    th, td {
+        border: 1px solid #e0e0e0;
+        padding: 12px 15px;
+        text-align: right;
+        font-size: 14px;
+    }
+    
+    th {
+        background: linear-gradient(to bottom, #4a6fa5, #2c3e50);
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    th:hover {
+        background: linear-gradient(to bottom, #3a5a80, #1a2530);
+    }
+    
+    tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+    
+    tr:hover {
+        background-color: #e3f2fd;
+        transform: scale(1.01);
+        transition: all 0.2s ease;
+    }
+    
+    .russian-verb {
+        font-family: 'Times New Roman', serif;
+        font-size: 18px;
+        font-weight: bold;
+        color: #d32f2f;
+        text-align: center;
+    }
+    
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+        gap: 10px;
+    }
+    
+    .tab-button {
+        padding: 12px 20px;
+        cursor: pointer;
+        border: none;
+        background-color: #e0e0e0;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .tab-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    .tab-button.active {
+        color: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transform: translateY(-2px);
+    }
+    
+    .tab-button.mind { background-color: var(--mind-color); }
+    .tab-button.mind.active { background: linear-gradient(to right, var(--mind-color), #283593); }
+    
+    .tab-button.hearing { background-color: var(--hearing-color); }
+    .tab-button.hearing.active { background: linear-gradient(to right, var(--hearing-color), #ef6c00); }
+    
+    .tab-button.sight { background-color: var(--sight-color); }
+    .tab-button.sight.active { background: linear-gradient(to right, var(--sight-color), #0277bd); }
+    
+    .tab-button.smell { background-color: var(--smell-color); }
+    .tab-button.smell.active { background: linear-gradient(to right, var(--smell-color), #6a1b9a); }
+    
+    .tab-button.taste { background-color: var(--taste-color); }
+    .tab-button.taste.active { background: linear-gradient(to right, var(--taste-color), #ad1457); }
+    
+    .tab-button.touch { background-color: var(--touch-color); }
+    .tab-button.touch.active { background: linear-gradient(to right, var(--touch-color), #00695c); }
+    
+    .tab-button.emotions { background-color: var(--emotions-color); }
+    .tab-button.emotions.active { background: linear-gradient(to right, var(--emotions-color), #d84315); }
+    
+    .tab-button.review { background-color: var(--review-color); color: #333; }
+    .tab-button.review.active { background: linear-gradient(to right, var(--review-color), #fdd835); color: #333; }
+    
+    .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    input[type="text"] {
+        width: 100%;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border: 2px solid #ddd;
+        border-radius: 30px;
+        box-sizing: border-box;
+        font-size: 16px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+    }
+    
+    input[type="text"]:focus {
+        border-color: #4a6fa5;
+        box-shadow: 0 4px 15px rgba(74, 111, 165, 0.2);
+        outline: none;
+    }
+    
+    /* Category Colors */
+    .color-mind { background-color: rgba(63, 81, 181, 0.1); }
+    .color-hearing { background-color: rgba(255, 152, 0, 0.1); }
+    .color-sight { background-color: rgba(3, 169, 244, 0.1); }
+    .color-smell { background-color: rgba(156, 39, 176, 0.1); }
+    .color-taste { background-color: rgba(233, 30, 99, 0.1); }
+    .color-touch { background-color: rgba(0, 150, 136, 0.1); }
+    .color-emotions { background-color: rgba(255, 87, 34, 0.1); }
+    .color-review { background-color: rgba(255, 235, 59, 0.2); }
+    
+    .chip {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #fff;
+        text-align: center;
+        min-width: 70px;
+    }
+    
+    .chip-beginner { background: linear-gradient(to right, #4CAF50, #2E7D32); }
+    .chip-intermediate { background: linear-gradient(to right, #ff9800, #EF6C00); }
+    .chip-advanced { background: linear-gradient(to right, #f44336, #C62828); }
+    
+    .chip-high { background: linear-gradient(to right, #2196F3, #1565C0); }
+    .chip-medium { background: linear-gradient(to right, #795548, #4E342E); }
+    .chip-low { background: linear-gradient(to right, #607D8B, #37474F); }
+    
+    .example-cell {
+        /* font-style: italic; */ /* أو احذف السطر بالكامل */
+        background-color: #f1f8e9;
+        border-left: 3px solid #8bc34a;
+        padding: 8px 12px;
+        border-radius: 4px;
+    }
+    
+    .advanced-example {
+        background-color: #fff3e0;
+        border-left: 3px solid #ff9800;
+    }
+    
+    .notes-cell {
+        background-color: #e3f2fd;
+        border-left: 3px solid #2196F3;
+        font-size: 13px;
+    }
+    
+    .translation-cell {
+        font-weight: bold;
+        color: #2c3e50;
+    }
+    
+    .pronunciation {
+        font-family: monospace;
+        background-color: #f5f5f5;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    
+    .aspect-cell {
+        font-weight: bold;
+    }
+    
+    .perfective { color: #c62828; }
+    .imperfective { color: #2e7d32; }
+    
+    .footer {
+        text-align: center;
+        margin-top: 30px;
+        padding: 20px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+    
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        text-align: center;
+        min-width: 150px;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+    
+    .stat-label {
+        color: #7f8c8d;
+        margin-top: 5px;
+    }
+    
+    @media (max-width: 768px) {
+        .tabs {
+            flex-direction: column;
+        }
+        
+        .tab-button {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        th, td {
+            padding: 8px 5px;
+            font-size: 12px;
+        }
+        
+        .russian-verb {
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🧠 جدول الأفعال الروسية التفاعلي 🇷🇺</h1>
+    <p class="subtitle">أداة شاملة لتعلّم الأفعال الروسية مصنفة حسب الحواس والعمليات العقلية مع أمثلة وتصريفات مفصلة</p>
+</div>
+
+<input type="text" id="searchInput" onkeyup="filterTable()" placeholder="ابحث عن فعل بالعربية أو الروسية أو النطق...">
+
+<div class="tabs">
+    <button class="tab-button mind active" onclick="openTab(event, 'mind')">🧠 العقل والتفكير</button>
+    <button class="tab-button hearing" onclick="openTab(event, 'hearing')">👂 السمع</button>
+    <button class="tab-button sight" onclick="openTab(event, 'sight')">👀 البصر</button>
+    <button class="tab-button smell" onclick="openTab(event, 'smell')">👃 الشم</button>
+    <button class="tab-button taste" onclick="openTab(event, 'taste')">👅 التذوق</button>
+    <button class="tab-button touch" onclick="openTab(event, 'touch')">✋ اللمس</button>
+    <button class="tab-button emotions" onclick="openTab(event, 'emotions')">❤️ المشاعر</button>
+    <button class="tab-button review" onclick="openTab(event, 'review')">⭐ أهم الافعال (مراجعة)</button>
+</div>
+
+<div id="mind" class="tab-content active">
+    <div class="container">
+        <table id="mindTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متقدم</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="hearing" class="tab-content">
+    <div class="container">
+        <table id="hearingTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="sight" class="tab-content">
+    <div class="container">
+        <table id="sightTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="smell" class="tab-content">
+    <div class="container">
+        <table id="smellTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="taste" class="tab-content">
+    <div class="container">
+        <table id="tasteTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="touch" class="tab-content">
+    <div class="container">
+        <table id="touchTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="emotions" class="tab-content">
+    <div class="container">
+        <table id="emotionsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="review" class="tab-content">
+    <div class="container">
+        <table id="reviewTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الفئة</th>
+                    <th>الفئة الفرعية</th>
+                    <th>الفعل الروسي</th>
+                    <th>النطق</th>
+                    <th>الترجمة العربية</th>
+                    <th>نوع الفعل</th>
+                    <th>التصريف - المضارع</th>
+                    <th>التصريف - الماضي</th>
+                    <th>التصريف - المستقبل</th>
+                    <th>الجانب</th>
+                    <th>الحالة المطلوبة</th>
+                    <th>حروف الجر المستخدمة</th>
+                    <th>مثال بسيط</th>
+                    <th>مثال متadvanced</th>
+                    <th>ملاحظات خاصة</th>
+                    <th>الأفعال المرتبطة</th>
+                    <th>مستوى الصعوبة</th>
+                    <th>تكرار الاستخدام</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number" id="totalVerbs">0</div>
+        <div class="stat-label">إجمالي الأفعال</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" id="highFreq">0</div>
+        <div class="stat-label">أفعال الاستخدام العالي</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" id="beginnerLevel">0</div>
+        <div class="stat-label">أفعال للمبتدئين</div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>جدول الأفعال الروسية التفاعلي - أداة تعليمية شاملة لتعلم الأفعال الروسية</p>
+    <p>© 2025 - جميع الحقوق محفوظة (Made by Ramadan)</p>
+</div>
+
+<script>
+// بيانات الأفعال الموسعة
+const verbData = {
+    mind: [
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'التفكير والتأمل', 
+            verb: 'думать', 
+            pronunciation: 'dumat\'', 
+            translation: 'يفكر', 
+            verbType: 'لازم', 
+            present: 'я думаю, ты думаешь, он/она/оно думает, мы думаем, вы думаете, они думают', 
+            past: 'он думал, она думала, оно думало, они думали', 
+            future: 'я буду думать, он будет думать', 
+            aspect: 'غير مكتمل', 
+            case: 'о + Пр.п.', 
+            prepositions: 'о', 
+            simpleExample: 'Я думаю о будущем. (أفكر في المستقبل)', 
+            advancedExample: 'Он долго думал о смысле жизни. (فكر لفترة طويلة في معنى الحياة)', 
+            notes: 'يُستخدم مع حرف الجر "о" للتعبير عن التفكير في شيء ما', 
+            related: 'подумать, размышлять, обдумать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'التفكير والتأمل', 
+            verb: 'подумать', 
+            pronunciation: 'podumat\'', 
+            translation: 'يفكر (للحظة)', 
+            verbType: 'لازم', 
+            present: 'я подумаю, ты подумаешь, он/она/оно подумает, мы подумаем, вы подумаете, они подумают', 
+            past: 'он подумал, она подумала, оно подумало, они подумали', 
+            future: 'я буду подумать, он будет подумать', 
+            aspect: 'مكتمل', 
+            case: 'о + Пр.п.', 
+            prepositions: 'о', 
+            simpleExample: 'Подумай хорошо перед ответом. (فكر جيدًا قبل الإجابة)', 
+            advancedExample: 'Я должен подумать над этим вопросом. (يجب أن أفكر في هذا السؤال)', 
+            notes: 'شكل مكتمل من "думать"، يُستخدم للتعبير عن التفكير المحدود في الوقت', 
+            related: 'думать, размышлять, обдумать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'التفكير والتأمل', 
+            verb: 'размышлять', 
+            pronunciation: 'razmyshlyat\'', 
+            translation: 'يتأمل', 
+            verbType: 'لازم', 
+            present: 'я размышляю, ты размышляешь, он/она/оно размышляет, мы размышляем, вы размышляете, они размышляют', 
+            past: 'он размышлял, она размышляла, оно размышляло, они размышляли', 
+            future: 'я буду размышлять, он будет размышлять', 
+            aspect: 'غير مكتمل', 
+            case: 'над + Т.п.', 
+            prepositions: 'над', 
+            simpleExample: 'Он любит размышлять о жизни. (يحب التأمل في الحياة)', 
+            advancedExample: 'Философ размышлял над вечными вопросами. (الفيلاسوف تأمل في الأسئلة الخالدة)', 
+            notes: 'يُستخدم مع حرف الجر "над" للتعبير عن التأمل العميق', 
+            related: 'поразмыслить, обдумать, думать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الفهم والإدراك', 
+            verb: 'понимать', 
+            pronunciation: 'ponimat\'', 
+            translation: 'يفهم', 
+            verbType: 'متعدٍ', 
+            present: 'я понимаю, ты понимаешь, он/она/оно понимает, мы понимаем, вы понимаете, они понимают', 
+            past: 'он понимал, она понимала, оно понимало, они понимали', 
+            future: 'я буду понимать, он будет понимать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Ты меня понимаешь? (أفهمك؟)', 
+            advancedExample: 'Я понимаю вашу точку зрения. (أفهم وجهة نظركم)', 
+            notes: 'يُستخدم للتعبير عن الفهم أو الإدراك', 
+            related: 'понять, осознавать, уразуметь', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الفهم والإدراك', 
+            verb: 'понять', 
+            pronunciation: 'ponyat\'', 
+            translation: 'يفهم (كنتيجة)', 
+            verbType: 'متعدٍ', 
+            present: 'я пойму, ты поймёшь, он/она/оно поймёт, мы поймём, вы поймёте, они поймут', 
+            past: 'он понял, она поняла, оно поняло, они поняли', 
+            future: 'я буду понимать, он будет понимать', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я ничего не понял. (لم أفهم شيئًا)', 
+            advancedExample: 'После лекции я понял тему. (بعد المحاضرة فهمت الموضوع)', 
+            notes: 'شكل مكتمل من "понимать"، يُستخدم للتعبير عن الفهم النهائي', 
+            related: 'понимать, осознать, уразуметь', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الفهم والإدراك', 
+            verb: 'осознавать', 
+            pronunciation: 'osoznavat\'', 
+            translation: 'يدرك / يعي', 
+            verbType: 'متعدٍ', 
+            present: 'я осознаю, ты осознаёшь, он/она/оно осознаёт, мы осознаём, вы осознаёте, они осознают', 
+            past: 'он осознавал, она осознавала, оно осознавало, они осознавали', 
+            future: 'я буду осознавать, он будет осознавать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Он осознавал свою ошибку. (كان يدرك خطأه)', 
+            advancedExample: 'Я осознаю важность этого решения. (أدرك أهمية هذا القرار)', 
+            notes: 'يُستخدم للتعبير عن الإدراك أو الوعي بوجود شيء ما', 
+            related: 'осознать, понимать, уразуметь', 
+            level: 'متقدم', 
+            frequency: 'متوسط',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الذاكرة', 
+            verb: 'помнить', 
+            pronunciation: 'pomnit\'', 
+            translation: 'يتذكر', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я помню, ты помнишь, он/она/оно помнит, мы помним, вы помните, они помнят', 
+            past: 'он помнил, она помнила, оно помнило, они помнили', 
+            future: 'я буду помнить, он будет помнить', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п. / о + Пр.п.', 
+            prepositions: 'о', 
+            simpleExample: 'Я помню этот день. (أتذكر هذا اليوم)', 
+            advancedExample: 'Я помню о наших обещаниях. (أتذكر وعودنا)', 
+            notes: 'يُستخدم مع حالة مفعول به أو مع حرف الجر "о" للتعبير عن التذكر', 
+            related: 'запоминать, забывать, вспоминать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الذاكرة', 
+            verb: 'запоминать', 
+            pronunciation: 'zapominat\'', 
+            translation: 'يحفظ', 
+            verbType: 'متعدٍ', 
+            present: 'я запоминаю, ты запоминаешь, он/она/оно запоминает, мы запоминаем, вы запоминаете, они запоминают', 
+            past: 'он запоминал, она запоминала, оно запоминало, они запоминали', 
+            future: 'я буду запоминать, он будет запоминать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Нужно запоминать новые слова. (يجب حفظ الكلمات الجديدة)', 
+            advancedExample: 'Студенты запоминают правила грамматики. (الطلاب يحفظون قواعد القواعد)', 
+            notes: 'يُستخدم للتعبير عن عملية الحفظ المستمرة', 
+            related: 'запомнить, помнить, учить', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الذاكرة', 
+            verb: 'запомнить', 
+            pronunciation: 'zapomnit\'', 
+            translation: 'يحفظ (بنجاح)', 
+            verbType: 'متعدٍ', 
+            present: 'я запомню, ты запомнишь, он/она/оно запомнит, мы запомним, вы запомните, они запомнят', 
+            past: 'он запомнил, она запомнила, оно запомнило, они запомнили', 
+            future: 'я буду запоминать, он будет запоминать', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я запомнил твой номер. (حفظت رقمك)', 
+            advancedExample: 'Запомни важные даты. (احفظ التواريخ المهمة)', 
+            notes: 'شكل مكتمل من "запоминать"، يُستخدم للتعبير عن الحفظ النهائي', 
+            related: 'запоминать, помнить, выучить', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الذاكرة', 
+            verb: 'забывать', 
+            pronunciation: 'zabyvat\'', 
+            translation: 'ينسى', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я забываю, ты забываешь, он/она/оно забывает, мы забываем, вы забываете, они забывают', 
+            past: 'он забывал, она забывала, оно забывало, они забывали', 
+            future: 'я буду забывать, он будет забывать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п. / о + Пр.п.', 
+            prepositions: 'о', 
+            simpleExample: 'Не забывай свои обещания. (لا تنس وعودك)', 
+            advancedExample: 'Я забываю о времени, когда читаю. (أنسى الوقت عندما أقرأ)', 
+            notes: 'يُستخدم مع حالة مفعول به أو مع حرف الجر "о" للتعبير عن النسيان', 
+            related: 'забыть, помнить, упускать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الذاكرة', 
+            verb: 'забыть', 
+            pronunciation: 'zabyt\'', 
+            translation: 'ينسى (تمامًا)', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я забуду, ты забудешь, он/она/оно забудет, мы забудем, вы забудете, они забудут', 
+            past: 'он забыл, она забыла, оно забыло, они забыли', 
+            future: 'я буду забывать, он будет забывать', 
+            aspect: 'مكتمل', 
+            case: 'В.п. / о + Пр.п.', 
+            prepositions: 'о', 
+            simpleExample: 'Я забыл ключи дома. (نسيت المفاتيح في المنزل)', 
+            advancedExample: 'Забудь обо всех проблемах. (انسى جميع المشاكل)', 
+            notes: 'شكل مكتمل من "забывать"، يُستخدم للتعبير عن النسيان النهائي', 
+            related: 'забывать, потерять, упустить', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'اتخاذ القرارات', 
+            verb: 'решать', 
+            pronunciation: 'reshat\'', 
+            translation: 'يقرر / يحل', 
+            verbType: 'متعدٍ', 
+            present: 'я решаю, ты решаешь, он/она/оно решает, мы решаем, вы решаете, они решают', 
+            past: 'он решал, она решала, оно решало, они решали', 
+            future: 'я буду решать, он будет решать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п. / + инф.', 
+            prepositions: 'о', 
+            simpleExample: 'Мы решаем, куда поехать. (نحن نقرر أين نذهب)', 
+            advancedExample: 'Решать проблемы требует времени. (حل المشاكل يتطلب وقتًا)', 
+            notes: 'يُستخدم للتعبير عن اتخاذ القرارات أو حل المشكلات', 
+            related: 'решить, принимать решение, определять', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'اتخاذ القرارات', 
+            verb: 'решить', 
+            pronunciation: 'reshit\'', 
+            translation: 'يقرر / يحل (نهائيًا)', 
+            verbType: 'متعدٍ', 
+            present: 'я решу, ты решишь, он/она/оно решит, мы решим, вы решите, они решат', 
+            past: 'он решил, она решила, оно решило, они решили', 
+            future: 'я буду решать, он будет решать', 
+            aspect: 'مكتمل', 
+            case: 'В.п. / + инф.', 
+            prepositions: '', 
+            simpleExample: 'Он решил продать машину. (قرر بيع السيارة)', 
+            advancedExample: 'Мы решили вопрос миром. (حللنا المسألة بالسلام)', 
+            notes: 'شكل مكتمل من "решать"، يُستخدم للتعبير عن القرار النهائي', 
+            related: 'решать, принять решение, определить', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'المعرفة', 
+            verb: 'знать', 
+            pronunciation: 'znat\'', 
+            translation: 'يعرف / يعلم', 
+            verbType: 'متعدٍ', 
+            present: 'я знаю, ты знаешь, он/она/оно знает, мы знаем, вы знаете, они знают', 
+            past: 'он знал, она знала, оно знало, они знали', 
+            future: 'я буду знать, он будет знать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я знаю ответ. (أعرف الإجابة)', 
+            advancedExample: 'Врач знает все симптомы болезни. (الطبيب يعرف جميع أعراض المرض)', 
+            notes: 'يُستخدم للتعبير عن المعرفة أو العلم بشيء ما', 
+            related: 'узнавать, узнаться, познавать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'المعرفة', 
+            verb: 'узнавать', 
+            pronunciation: 'uznavat\'', 
+            translation: 'يكتشف / يتعرف على', 
+            verbType: 'متعدٍ', 
+            present: 'я узнаю, ты узнаёшь, он/она/оно узнаёт, мы узнаём, вы узнаёте, они узнают', 
+            past: 'он узнавал, она узнавала, оно узнавало, они узнавали', 
+            future: 'я буду узнавать, он будет узнавать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я узнаю новости из интернета. (أتعرف على الأخبار من الإنترنت)', 
+            advancedExample: 'Я узнаю тебя по голосу. (أعرفك من صوتك)', 
+            notes: 'يُستخدم للتعبير عن التعرف على شيء أو شخص ما', 
+            related: 'узнать, знать, обнаруживать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الاعتقاد', 
+            verb: 'верить', 
+            pronunciation: 'verit\'', 
+            translation: 'يؤمن / يصدّق', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я верю, ты веришь, он/она/оно верит, мы верим, вы верите, они верят', 
+            past: 'он верил, она верила, оно верило, они верили', 
+            future: 'я буду верить, он будет верить', 
+            aspect: 'غير مكتمل', 
+            case: 'Д.п. / в + В.п.', 
+            prepositions: 'в', 
+            simpleExample: 'Я верю тебе. (أؤمن بك)', 
+            advancedExample: 'Она верит в чудеса. (تؤمن بالمعجزات)', 
+            notes: 'يُستخدم مع حالة مفعول به أو مع حرف الجر "в" للتعبير عن الإيمان أو الثقة', 
+            related: 'поверить, доверять, надеяться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        { 
+            category: '🧠 العقل والتفكير', 
+            subcategory: 'الاعتقاد', 
+            verb: 'считать', 
+            pronunciation: 'schitat\'', 
+            translation: 'يعتقد / يعتبر', 
+            verbType: 'متعدٍ', 
+            present: 'я считаю, ты считаешь, он/она/оно считает, мы считаем, вы считаете, они считают', 
+            past: 'он считал, она считала, оно считало, они считали', 
+            future: 'я буду считать, он будет считать', 
+            aspect: 'غير مكتمل', 
+            case: '+ Т.п. / что...', 
+            prepositions: '', 
+            simpleExample: 'Я считаю, что это правильно. (أعتقد أن هذا صحيح)', 
+            advancedExample: 'Он считает себя лучшим специалистом. (يعتبر نفسه أفضل خبير)', 
+            notes: 'يُستخدم للتعبير عن الرأي أو الاعتقاد الشخصي', 
+            related: 'посчитать, думать, полагать', 
+            level: 'متوسط', 
+            frequency: 'عالي',
+            color: 'color-mind' 
+        },
+        {
+            category: '🧠 العقل والتفكير',
+            subcategory: 'التفكير والتأمل',
+            verb: 'обдумать',
+            pronunciation: 'obdumat\'',
+            translation: 'يفكر في الأمر بعمق',
+            verbType: 'متعدٍ',
+            present: 'я обдумаю, ты обдумаешь, он/она/оно обдумает, мы обдумаем, вы обдумаете, они обдумают',
+            past: 'он обдумал, она обдумала, оно обдумало, они обдумали',
+            future: 'я буду обдумывать, он будет обдумывать',
+            aspect: 'مكتمل',
+            case: 'В.п.',
+            prepositions: '',
+            simpleExample: 'Обдумай всё перед решением. (فكر في كل شيء قبل اتخاذ القرار)',
+            advancedExample: 'Он обдумал каждый шаг. (فَكّر بعمق في كل خطوة)',
+            notes: 'شكل مكتمل من "думать" ...',
+            related: 'думать, подумать, размышлять',
+            level: 'متوسط',
+            frequency: 'متوسط',
+            color: 'color-mind'
+        },
+        {
+            category: '🧠 العقل والتفكير',
+            subcategory: 'الفهم والإدراك',
+            verb: 'уразуметь',
+            pronunciation: 'urazumet\'',
+            translation: 'يفهم بعمق',
+            verbType: 'متعدٍ',
+            present: 'я уразумею, ты уразумеешь, он/она/оно уразумеет, мы уразумеем, вы уразумеете, они уразумеют',
+            past: 'он уразумел, она уразумела, оно уразумело, они уразумели',
+            future: 'я буду уразумевать, он будет уразумевать',
+            aspect: 'مكتمل',
+            case: 'В.п.',
+            prepositions: '',
+            simpleExample: 'Я уразумел твою мысль. (فهمت فكرتك بعمق)',
+            advancedExample: 'Ученый уразумел суть проблемы. (العالم فهم جوهر المشكلة)',
+            notes: 'شكل مكتمل و متقدم من "понимать"...',
+            related: 'понимать, понять, осознать',
+            level: 'متقدم',
+            frequency: 'منخفض',
+            color: 'color-mind'
+        },
+        {
+            category: '🧠 العقل والتفكير',
+            subcategory: 'الذاكرة',
+            verb: 'вспоминать',
+            pronunciation: 'vspominat\'',
+            translation: 'يتذكر شيئًا ما',
+            verbType: 'متعدٍ',
+            present: 'я вспоминаю, ты вспоминаешь, он/она/оно вспоминает, мы вспоминаем, вы вспоминаете, они вспоминают',
+            past: 'он вспоминал, она вспоминала, оно вспоминало, они вспоминали',
+            future: 'я буду вспоминать, он будет вспоминать',
+            aspect: 'غير مكتمل',
+            case: 'В.п.',
+            prepositions: '',
+            simpleExample: 'Я вспоминаю наше детство. (أتذكر طفولتنا)',
+            advancedExample: 'Она вспоминала старые времена. (كانت تتذكر الأيام القديمة)',
+            notes: 'يُستخدم للتعبير عن عملية التذكّر...',
+            related: 'вспомнить, помнить, запоминать',
+            level: 'متوسط',
+            frequency: 'متوسط',
+            color: 'color-mind'
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التحليل والمقارنة",
+            "verb": "анализировать",
+            "pronunciation": "analizirovat'",
+            "translation": "يحلّل",
+            "verbType": "متعدٍ",
+            "present": "я анализирую, ты анализируешь, он/она/оно анализирует, мы анализируем, вы анализируете, они анализируют",
+            "past": "он анализировал, она анализировала, оно анализировало, они анализировали",
+            "future": "я буду анализировать, он будет анализировать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Ученый анализирует данные. (العالم يحلّل البيانات)",
+            "advancedExample": "Анализируя рынок, можно найти выгодные предложения. (بتحليل السوق، يمكن العثور على عروض مجدية)",
+            "notes": "يُستخدم للتعبير عن دراسة شيء ما بشكل تفصيلي لفهمه",
+            "related": "проанализировать, исследовать, изучать",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التحليل والمقارنة",
+            "verb": "сравнивать",
+            "pronunciation": "sravnivat'",
+            "translation": "يقارن",
+            "verbType": "متعدٍ",
+            "present": "я сравниваю, ты сравниваешь, он/она/оно сравнивает, мы сравниваем, вы сравниваете, они сравнивают",
+            "past": "он сравнивал, она сравнивала, оно сравнивало, они сравнивали",
+            "future": "я буду сравнивать, он будет сравнивать",
+            "aspect": "غير مكتمل",
+            "case": "В.п. / с + Т.п.",
+            "prepositions": "с",
+            "simpleExample": "Сравни эти два текста. (قارن بين هذين النصين)",
+            "advancedExample": "Сравнивая цены, он выбрал самый выгодный вариант. (بمقارنة الأسعار، اختار الخيار الأنسب)",
+            "notes": "يُستخدم مع حرف الجر \"с\" للتعبير عن المقارنة بين شيئين",
+            "related": "сравнить, отличать, противопоставлять",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التحليل والمقارنة",
+            "verb": "отличать",
+            "pronunciation": "otlichat'",
+            "translation": "يميز / يفرق بين",
+            "verbType": "متعدٍ",
+            "present": "я отличаю, ты отличаешь, он/она/оно отличает, мы отличаем, вы отличаете, они отличают",
+            "past": "он отличал, она отличала, оно отличало, они отличали",
+            "future": "я буду отличать, он будет отличать",
+            "aspect": "غير مكتمل",
+            "case": "В.п. от + Р.п.",
+            "prepositions": "от",
+            "simpleExample": "Ребёнок отличает кошек от собак. (الطفل يميز بين القطط والكلاب)",
+            "advancedExample": "Опытный специалист отличает подделку от оригинала. (المختص يميز بين التقليد والأسلى)",
+            "notes": "يُستخدم مع حرف الجر \"от\" للتعبير عن التفريق بين شيئين",
+            "related": "отличить, различать, смешивать",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+                {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التصور والخيال",
+            "verb": "представлять",
+            "pronunciation": "predstavlyat'",
+            "translation": "يتصور / يعرض",
+            "verbType": "متعدٍ",
+            "present": "я представляю, ты представляешь, он/она/оно представляет, мы представляем, вы представляете, они представляют",
+            "past": "он представлял, она представляла, оно представляло, они представляли",
+            "future": "я буду представлять, он будет представлять",
+            "aspect": "غير مكتمل",
+            "case": "В.п. / себе + Д.п.",
+            "prepositions": "себе",
+            "simpleExample": "Представь себе мир без войны. (تصور لنفسك عالمًا بلا حرب)",
+            "advancedExample": "Он представлял себя успешным бизнесменом. (كان يتصور نفسه رجل أعمال ناجح)",
+            "notes": "يُستخدم مع \"себе\" للتعبير عن التصور الذهني أو تقديم شخص/شيء",
+            "related": "представить, воображать, представлять себе",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التصور والخيال",
+            "verb": "воображать",
+            "pronunciation": "voobrazhat'",
+            "translation": "يتصور / يخيّل",
+            "verbType": "متعدٍ/لازم",
+            "present": "я воображаю, ты воображаешь, он/она/оно воображает, мы воображаем, вы воображаете, они воображают",
+            "past": "он воображал, она воображала, оно воображало, они воображали",
+            "future": "я буду воображать, он будет воображать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Не воображай себе лишнего. (لا تتخيل أكثر مما هو موجود)",
+            "advancedExample": "Дети любят воображать сказочных героев. (الأطفال يحبون تخيل الأبطال الخياليين)",
+            "notes": "يُستخدم للتعبير عن الخيال أو التصور غير الواقعي",
+            "related": "вообразить, представлять, фантазировать",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+                {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التعلم والتعليم",
+            "verb": "учить",
+            "pronunciation": "uchit'",
+            "translation": "يتعلم / يحفظ (درسًا)",
+            "verbType": "متعدٍ",
+            "present": "я учу, ты учишь, он/она/оно учит, мы учим, вы учите, они учат",
+            "past": "он учил, она учила, оно учilo, они учили",
+            "future": "я буду учить, он будет учить",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Студент учит новые слова. (الطالب يتعلم كلمات جديدة)",
+            "advancedExample": "Она учит историю России. (هي تتعلم تاريخ روسيا)",
+            "notes": "يُستخدم للتعبير عن عملية التعلم أو الحفظ لشيء محدد",
+            "related": "выучить, заучить, изучать",
+            "level": "مبتدئ",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التعلم والتعليم",
+            "verb": "выучить",
+            "pronunciation": "vychit'",
+            "translation": "يحفظ (بنجاح)",
+            "verbType": "متعدٍ",
+            "present": "я выучу, ты выучишь, он/она/оно выучит, мы выучим, вы выучите, они выучат",
+            "past": "он выучил, она выучила, оно выучило, они выучили",
+            "future": "я буду учить, он будет учить",
+            "aspect": "مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Я выучил стихотворение. (حفظت القصيدة)",
+            "advancedExample": "Он выучил весь учебник за неделю. (حفظ الكتاب الدراسي كله خلال أسبوع)",
+            "notes": "شكل مكتمل من \"учить\"، يُستخدم للتعبير عن الحفظ النهائي لشيء ما",
+            "related": "учить, заучить, запомнить",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التعلم والتعليم",
+            "verb": "изучать",
+            "pronunciation": "izuchat'",
+            "translation": "يدرس / يبحث في",
+            "verbType": "متعدٍ",
+            "present": "я изучаю, ты изучаешь, он/она/оно изучает, мы изучаем, вы изучаете, они изучают",
+            "past": "он изучал, она изучала, оно изучало, они изучали",
+            "future": "я буду изучать, он будет изучать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Они изучают английский язык. (يدرسون اللغة الإنجليزية)",
+            "advancedExample": "Ученые изучают влияние климата на экосистему. (العلماء يدرسون تأثير المناخ على النظام البيئي)",
+            "notes": "يُستخدم للتعبير عن دراسة أو بحث متعمق في موضوع ما",
+            "related": "изучить, исследовать, учить",
+            "level": "متوسط",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+                {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "البحث والاستكشاف",
+            "verb": "искать",
+            "pronunciation": "iskat'",
+            "translation": "يبحث عن",
+            "verbType": "متعدٍ",
+            "present": "я ищу, ты ищешь, он/она/оно ищет, мы ищем, вы ищете, они ищут",
+            "past": "он искал, она искала, оно искало, они искали",
+            "future": "я буду искать, он будет искать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Я ищу ключи. (أبحث عن المفاتيح)",
+            "advancedExample": "Ученые ищут лекарство от рака. (العلماء يبحثون عن دواء للسرطان)",
+            "notes": "يُستخدم للتعبير عن البحث عن شيء ما",
+            "related": "найти, находить, разыскивать",
+            "level": "مبتدئ",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "البحث والاستكشاف",
+            "verb": "найти",
+            "pronunciation": "nayti",
+            "translation": "يجد",
+            "verbType": "متعدٍ",
+            "present": "я найду, ты найдёшь, он/она/оно найдёт, мы найдём, вы найдёте, они найдут",
+            "past": "он нашёл, она нашла, оно нашло, они нашли",
+            "future": "я буду искать, он будет искать",
+            "aspect": "مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Я нашёл книгу. (وجدت الكتاب)",
+            "advancedExample": "Он нашёл решение проблемы. (وجد حلًا للمشكلة)",
+            "notes": "شكل مكتمل من \"искать\"، يُستخدم للتعبير عن إيجاد شيء ما",
+            "related": "искать, находить, обнаружить",
+            "level": "مبتدئ",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "البحث والاستكشاف",
+            "verb": "исследовать",
+            "pronunciation": "issledovat'",
+            "translation": "يستكشف / يبحث",
+            "verbType": "متعدٍ",
+            "present": "я исследую, ты исследуешь, он/она/оно исследует, мы исследуем, вы исследуете, они исследуют",
+            "past": "он исследовал, она исследовала, оно исследовало, они исследовали",
+            "future": "я буду исследовать, он будет исследовать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Учёные исследуют океан. (العلماء يستكشفون المحيط)",
+            "advancedExample": "Экспедиция исследует неизведанные территории. (البعثة تستكشف مناطق لم تُستكشف من قبل)",
+            "notes": "يُستخدم للتعبير عن البحث العلمي أو الاستكشاف المنهجي",
+            "related": "исследовать, изучать, разведать",
+            "level": "متوسط",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+                {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التخطيط والتنظيم",
+            "verb": "планировать",
+            "pronunciation": "planirovat'",
+            "translation": "يخطط",
+            "verbType": "متعدٍ",
+            "present": "я планирую, ты планируешь, он/она/оно планирует, мы планируем, вы планируете, они планируют",
+            "past": "он планировал, она планировала, оно планировало, они планировали",
+            "future": "я буду планировать, он будет планировать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Мы планируем отпуск. (نخطط للعطلة)",
+            "advancedExample": "Компания планирует расширение бизнеса. (الشركة تخطط لتوسيع أعمالها)",
+            "notes": "يُستخدم للتعبير عن وضع خطة أو برنامج لشيء ما",
+            "related": "запланировать, организовывать, проектировать",
+            "level": "متوسط",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التخطيط والتنظيم",
+            "verb": "организовывать",
+            "pronunciation": "organizovyvat'",
+            "translation": "ينظم",
+            "verbType": "متعدٍ",
+            "present": "я организовываю, ты организовываешь, он/она/оно организовывает, мы организовываем, вы организовываете, они организовывают",
+            "past": "он организовывал, она организовывала, оно организовывало, они организовывали",
+            "future": "я буду организовывать, он будет организовывать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Она организовывает вечеринку. (هي تنظم حفلة)",
+            "advancedExample": "Государство организовывает систему образования. (الدولة تنظم نظام التعليم)",
+            "notes": "يُستخدم للتعبير عن إعداد وتخطيط وتنسيق شيء ما",
+            "related": "организовать, планировать, управлять",
+            "level": "متوسط",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+                {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التوقع والتخمين",
+            "verb": "ожидать",
+            "pronunciation": "ozhidat'",
+            "translation": "يتوقع",
+            "verbType": "متعدٍ",
+            "present": "я ожидаю, ты ожидаешь, он/она/оно ожидает, мы ожидаем, вы ожидаете, они ожидают",
+            "past": "он ожидал, она ожидала, оно ожидало, они ожидали",
+            "future": "я буду ожидать, он будет ожидать",
+            "aspect": "غير مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Я ожидаю гостей. (أتوقع ضيوفًا)",
+            "advancedExample": "Экономисты ожидают роста инфляции. (الاقتصاديون يتوقعون ارتفاع التضخم)",
+            "notes": "يُستخدم للتعبير عن الانتظار أو التوقع لشيء ما",
+            "related": "ожидать, предвидеть, рассчитывать",
+            "level": "متوسط",
+            "frequency": "عالي",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التوقع والتخمين",
+            "verb": "предвидеть",
+            "pronunciation": "predvidet'",
+            "translation": "يتوقع / يتنبأ",
+            "verbType": "متعدٍ",
+            "present": "я предвижу, ты предвидишь, он/она/оно предвидит, мы предвидим, вы предвидите, они предвидят",
+            "past": "он предвидел, она предвидела, оно предвидело, они предвидели",
+            "future": "я буду предвидеть, он будет предвидеть",
+            "aspect": "مكتمل",
+            "case": "В.п.",
+            "prepositions": "",
+            "simpleExample": "Он предвидел эту проблему. (كان يتوقع هذه المشكلة)",
+            "advancedExample": "Хороший стратег предвидит действия противника. (المخطط الجيد يتوقع تحركات الخصم)",
+            "notes": "شكل مكتمل، يُستخدم للتعبير عن التوقع أو التنبؤ المسبق بشيء ما",
+            "related": "ожидать, предсказывать, рассчитывать",
+            "level": "متقدم",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+        {
+            "category": "🧠 العقل والتفكير",
+            "subcategory": "التوقع والتخمين",
+            "verb": "догадываться",
+            "pronunciation": "dogadyvat'sya",
+            "translation": "يخمن / يتراءى له",
+            "verbType": "انعكاسي",
+            "present": "я догадываюсь, ты догадываешься, он/она/оно догадывается, мы догадываемся, вы догадываетесь, они догадываются",
+            "past": "он догадывался, она догадывалась, оно догадывалось, они догадывались",
+            "future": "я буду догадываться, он будет догадываться",
+            "aspect": "غير مكتمل",
+            "case": "о + Пр.п.",
+            "prepositions": "о",
+            "simpleExample": "Я догадался о его планах. (خمنت خططه)",
+            "advancedExample": "Она догадалась о правде, несмотря на ложь. (أدركت الحقيقة رغم الكذب)",
+            "notes": "فعل انعكاسي يُستخدم للتعبير عن التخمين أو الإدراك غير المباشر لشيء ما",
+            "related": "догадаться, предполагать, угадывать",
+            "level": "متوسط",
+            "frequency": "متوسط",
+            "color": "color-mind"
+        },
+    ],
+    hearing: [
+        { 
+            category: '👂 السمع', 
+            subcategory: 'السمع العادي', 
+            verb: 'слышать', 
+            pronunciation: 'slyshat\'', 
+            translation: 'يسمع', 
+            verbType: 'متعدٍ', 
+            present: 'я слышу, ты слышишь, он/она/оно слышит, мы слышим, вы слышите, они слышат', 
+            past: 'он слышал, она слышала, оно слышало, они слышали', 
+            future: 'я буду слышать, он будет слышать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Ты слышишь музыку? (أسمع الموسيقى؟)', 
+            advancedExample: 'Я слышу, как поёт птица. (أسمع طائرًا يغني)', 
+            notes: 'يُستخدم للتعبير عن الإدراك السمعي', 
+            related: 'услышать, вслушиваться, подслушивать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-hearing' 
+        },
+        { 
+            category: '👂 السمع', 
+            subcategory: 'السمع العادي', 
+            verb: 'услышать', 
+            pronunciation: 'uslyshat\'', 
+            translation: 'يسمع (فجأة)', 
+            verbType: 'متعدٍ', 
+            present: 'я услышу, ты услышишь, он/она/оно услышит, мы услышим, вы услышите, они услышат', 
+            past: 'он услышал, она услышала, оно услышало, они услышали', 
+            future: 'я буду слышать, он будет слышать', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я услышал странный звук. (سمعت صوتًا غريبًا)', 
+            advancedExample: 'Она услышала своё имя в толпе. (سمعت اسمها في الزحام)', 
+            notes: 'شكل مكتمل من "слышать"، يُستخدم للتعبير عن السمع المفاجئ', 
+            related: 'слышать, вслушаться, подслушать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-hearing' 
+        },
+        { 
+            category: '👂 السمع', 
+            subcategory: 'الإصغاء المقصود', 
+            verb: 'слушать', 
+            pronunciation: 'slushat\'', 
+            translation: 'يستمع إلى', 
+            verbType: 'متعدٍ', 
+            present: 'я слушаю, ты слушаешь, он/она/оно слушает, мы слушаем, вы слушаете, они слушают', 
+            past: 'он слушал, она слушала, оно слушало, они слушали', 
+            future: 'я буду слушать, он будет слушать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я люблю слушать подкасты. (أحب الاستماع إلى البودكاست)', 
+            advancedExample: 'Студенты внимательно слушают лекцию. (الطلاب يستمعون بانتباه إلى المحاضرة)', 
+            notes: 'يُستخدم للتعبير عن الاستماع المقصود', 
+            related: 'послушать, вслушиваться, прислушиваться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-hearing' 
+        },
+        { 
+            category: '👂 السمع', 
+            subcategory: 'الإصغاء المقصود', 
+            verb: 'прослушать', 
+            pronunciation: 'proslushat\'', 
+            translation: 'يستمع (بالكامل)', 
+            verbType: 'متعدٍ', 
+            present: 'я прослушаю, ты прослушаешь, он/она/оно прослушает, мы прослушаем, вы прослушаете, они прослушают', 
+            past: 'он прослушал, она прослушала, оно прослушало, они прослушали', 
+            future: 'я буду прослушивать, он будет прослушивать', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я прослушал весь альбом. (استمعت إلى الألبوم كاملاً)', 
+            advancedExample: 'Секретарь прослушала все сообщения. (السكرتيرة استمعت إلى جميع الرسائل)', 
+            notes: 'شكل مكتمل من "слушать"، يُستخدم للتعبير عن الاستماع الكامل', 
+            related: 'слушать, переслушать, выслушать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-hearing' 
+        },
+        { 
+            category: '👂 السمع', 
+            subcategory: 'أفعال متخصصة', 
+            verb: 'прислушиваться', 
+            pronunciation: 'prislushivat\'sya', 
+            translation: 'يُنصت / يُرهف السمع', 
+            verbType: 'انعكاسي', 
+            present: 'я прислушиваюсь, ты прислушиваешься, он/она/оно прислушивается, мы прислушиваемся, вы прислушиваетесь, они прислушиваются', 
+            past: 'он прислушивался, она прислушивалась, оно прислушивалось, они прислушивались', 
+            future: 'я буду прислушиваться, он будет прислушиваться', 
+            aspect: 'غير مكتمل', 
+            case: 'к + Д.п.', 
+            prepositions: 'к', 
+            simpleExample: 'Он прислушивался к разговору. (كان ينصت إلى المحادثة)', 
+            advancedExample: 'Ребёнок прислушивается к звукам природы. (الطفل ينصت إلى أصوات الطبيعة)', 
+            notes: 'فعل انعكاسي يُستخدم للتعبير عن الإنصات المقصود', 
+            related: 'прислушаться, вслушиваться, подслушивать', 
+            level: 'متقدم', 
+            frequency: 'منخفض',
+            color: 'color-hearing' 
+        }
+    ],
+    sight: [
+        { 
+            category: '👀 البصر', 
+            subcategory: 'الرؤية', 
+            verb: 'видеть', 
+            pronunciation: 'videt\'', 
+            translation: 'يرى', 
+            verbType: 'متعدٍ', 
+            present: 'я вижу, ты видишь, он/она/оно видит, мы видим, вы видите, они видят', 
+            past: 'он видел, она видела, оно видело, они видели', 
+            future: 'я буду видеть, он будет видеть', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я тебя вижу. (أراك)', 
+            advancedExample: 'Он видит будущее ясно. (يرى المستقبل بوضوح)', 
+            notes: 'يُستخدم للتعبير عن الإدراك البصري', 
+            related: 'увидеть, замечать, наблюдать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-sight' 
+        },
+        { 
+            category: '👀 البصر', 
+            subcategory: 'الرؤية', 
+            verb: 'увидеть', 
+            pronunciation: 'uvidet\'', 
+            translation: 'يرى (فجأة)', 
+            verbType: 'متعدٍ', 
+            present: 'я увижу, ты увидишь, он/она/оно увидит, мы увидим, вы увидите, они увидят', 
+            past: 'он увидел, она увидела, оно увидело, они увидели', 
+            future: 'я буду видеть, он будет видеть', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Он увидел друга в толпе. (رأى صديقه في الزحام)', 
+            advancedExample: 'Я увидел свет в конце тоннеля. (رأيت الضوء في نهاية النفق)', 
+            notes: 'شكل مكتمل من "видеть"، يُستخدم للتعبير عن الرؤية المفاجئة', 
+            related: 'видеть, заметить, разглядеть', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-sight' 
+        },
+        { 
+            category: '👀 البصر', 
+            subcategory: 'المشاهدة', 
+            verb: 'смотреть', 
+            pronunciation: 'smotret\'', 
+            translation: 'ينظر / يشاهد', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я смотрю, ты смотришь, он/она/оно смотрит, мы смотрим, вы смотрите, они смотрят', 
+            past: 'он смотрел, она смотрела, оно смотрело, они смотрели', 
+            future: 'я буду смотреть, он будет смотреть', 
+            aspect: 'غير مكتمل', 
+            case: 'на + В.п. / В.п.', 
+            prepositions: 'на', 
+            simpleExample: 'Смотри на меня! (انظر إليّ!)', 
+            advancedExample: 'Они смотрят на закат каждый вечер. (ينظرون إلى الغروب كل مساء)', 
+            notes: 'يُستخدم للتعبير عن النظر أو المشاهدة', 
+            related: 'посмотреть, наблюдать, разглядывать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-sight' 
+        },
+        { 
+            category: '👀 البصر', 
+            subcategory: 'المشاهدة', 
+            verb: 'посмотреть', 
+            pronunciation: 'posmotret\'', 
+            translation: 'يلقي نظرة', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я посмотрю, ты посмотришь, он/она/оно посмотрит, мы посмотрим, вы посмотрите, они посмотрят', 
+            past: 'он посмотрел, она посмотрела, оно посмотрело, они посмотрели', 
+            future: 'я буду смотреть, он будет смотреть', 
+            aspect: 'مكتمل', 
+            case: 'на + В.п. / В.п.', 
+            prepositions: 'на', 
+            simpleExample: 'Посмотри этот фильм. (انظر هذا الفيلم)', 
+            advancedExample: 'Посмотри на эту картину. (انظر إلى هذه اللوحة)', 
+            notes: 'شكل مكتمل من "смотреть"، يُستخدم للتعبير عن النظر لفترة قصيرة', 
+            related: 'смотреть, взглянуть, осмотреть', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-sight' 
+        },
+        { 
+            category: '👀 البصر', 
+            subcategory: 'المراقبة', 
+            verb: 'наблюдать', 
+            pronunciation: 'nablyudat\'', 
+            translation: 'يراقب', 
+            verbType: 'متعدٍ', 
+            present: 'я наблюдаю, ты наблюдаешь, он/она/оно наблюдает, мы наблюдаем, вы наблюдаете, они наблюдают', 
+            past: 'он наблюдал, она наблюдала, оно наблюдало, они наблюдали', 
+            future: 'я буду наблюдать, он будет наблюдать', 
+            aspect: 'غير مكتمل', 
+            case: 'за + Т.п.', 
+            prepositions: 'за', 
+            simpleExample: 'Учёный наблюдает за звёздами. (العالم يراقب النجوم)', 
+            advancedExample: 'Полиция наблюдает за подозреваемым. (الشرطة تراقب المشتبه به)', 
+            notes: 'يُستخدم مع حرف الجر "за" للتعبير عن المراقبة المستمرة', 
+            related: 'понаблюдать, следить, выслеживать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-sight' 
+        }
+    ],
+    smell: [
+        { 
+            category: '👃 الشم', 
+            subcategory: 'الشم', 
+            verb: 'нюхать', 
+            pronunciation: 'nyukhat\'', 
+            translation: 'يشم', 
+            verbType: 'متعدٍ', 
+            present: 'я нюхаю, ты нюхаешь, он/она/оно нюхает, мы нюхаем, вы нюхаете, они нюхают', 
+            past: 'он нюхал, она нюхала, оно нюхало, они нюхали', 
+            future: 'я буду нюхать, он будет нюхать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Собака нюхает землю. (الكلب يشم الأرض)', 
+            advancedExample: 'Дети нюхают цветы в саду. (الأطفال يشمون الزهور في الحديقة)', 
+            notes: 'يُستخدم للتعبير عن شم شيء ما', 
+            related: 'понюхать, обонять, чувствовать запах', 
+            level: 'متوسط', 
+            frequency: 'منخفض',
+            color: 'color-smell' 
+        },
+        { 
+            category: '👃 الشم', 
+            subcategory: 'صدور الروائح', 
+            verb: 'пахнуть', 
+            pronunciation: 'pakhnut\'', 
+            translation: 'تفوح منه رائحة', 
+            verbType: 'لازم', 
+            present: 'я пахну, ты пахнешь, он/она/оно пахнет, мы пахнем, вы пахнете, они пахнут', 
+            past: 'он пах, она пахла, оно пахло, они пахли', 
+            future: 'я буду пахнуть, он будет пахнуть', 
+            aspect: 'غير مكتمل', 
+            case: '+ Т.п.', 
+            prepositions: '', 
+            simpleExample: 'Розы приятно пахнут. (الورود تفوح منها رائحة جميلة)', 
+            advancedExample: 'Цветы пахнут весной. (الزهور تفوح منها رائحة الربيع)', 
+            notes: 'يُستخدم للتعبير عن انبعاث الرائحة من شيء ما', 
+            related: 'понюхать, вонять, источать запах', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-smell' 
+        },
+        { 
+            category: '👃 الشم', 
+            subcategory: 'صدور الروائح', 
+            verb: 'вонять', 
+            pronunciation: 'vonyat\'', 
+            translation: 'تفوح منه رائحة كريهة', 
+            verbType: 'لازم', 
+            present: 'я воняю, ты воняешь, он/она/оно воняет, мы воняем, вы воняете, они воняют', 
+            past: 'он вонял, она воняла, оно воняло, они воняли', 
+            future: 'я буду вонять, он будет вонять', 
+            aspect: 'غير مكتمل', 
+            case: '+ Т.п.', 
+            prepositions: '', 
+            simpleExample: 'Мусор ужасно воняет. (القمامة تفوح منها رائحة كريهة)', 
+            advancedExample: 'Старая обувь воняет. (الحذاء القديم يفوح منه رائحة كريهة)', 
+            notes: 'يُستخدم للتعبير عن انبعاث رائحة كريهة', 
+            related: 'пахнуть, зловонить, источать запах', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-smell' 
+        }
+    ],
+    taste: [
+        { 
+            category: '👅 التذوق', 
+            subcategory: 'التذوق', 
+            verb: 'пробовать', 
+            pronunciation: 'probovat\'', 
+            translation: 'يتذوق / يجرّب', 
+            verbType: 'متعدٍ', 
+            present: 'я пробую, ты пробуешь, он/она/оно пробует, мы пробуем, вы пробуете, они пробуют', 
+            past: 'он пробовал, она пробовала, оно пробовало, они пробовали', 
+            future: 'я буду пробовать, он будет пробовать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я хочу пробовать это блюдо. (أريد تذوق هذا الطبق)', 
+            advancedExample: 'Шеф-повар пробует соус перед подачей. (الطباخ يذوق الصلصة قبل تقديمها)', 
+            notes: 'يُستخدم للتعبير عن تذوق الطعام أو تجربة شيء ما', 
+            related: 'попробовать, дегустировать, вкусить', 
+            level: 'مبتدئ', 
+            frequency: 'متوسط',
+            color: 'color-taste' 
+        },
+        { 
+            category: '👅 التذوق', 
+            subcategory: 'الأكل', 
+            verb: 'есть', 
+            pronunciation: 'yest\'', 
+            translation: 'يأكل', 
+            verbType: 'متعدٍ', 
+            present: 'я ем, ты ешь, он/она/оно ест, мы едим, вы едите, они едят', 
+            past: 'он ел, она ела, оно ело, они ели', 
+            future: 'я буду есть, он будет есть', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я ем суп. (آكل حساء)', 
+            advancedExample: 'Дети едят овощи каждый день. (الأطفال يأكلون الخضار كل يوم)', 
+            notes: 'الفعل الأساسي للأكل', 
+            related: 'съесть, кушать, потреблять', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-taste' 
+        },
+        { 
+            category: '👅 التذوق', 
+            subcategory: 'الأكل', 
+            verb: 'съесть', 
+            pronunciation: 's\'yest\'', 
+            translation: 'يأكل (بالكامل)', 
+            verbType: 'متعدٍ', 
+            present: 'я съем, ты съешь, он/она/оно съест, мы съедим, вы съедите, они съедят', 
+            past: 'он съел, она съела, оно съело, они съели', 
+            future: 'я буду есть, он будет есть', 
+            aspect: 'مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Он съел всё яблоко. (أكل التفاحة بالكامل)', 
+            advancedExample: 'Я съел весь торт за вечеринку. (أكلت الكعكة بالكامل في الحفلة)', 
+            notes: 'شكل مكتمل من "есть"، يُستخدم للتعبير عن الأكل الكامل', 
+            related: 'есть, доедать, пожирать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-taste' 
+        },
+        { 
+            category: '👅 التذوق', 
+            subcategory: 'الأكل', 
+            verb: 'кушать', 
+            pronunciation: 'kushat\'', 
+            translation: 'يأكل (صيغة مهذبة/للأطفال)', 
+            verbType: 'متعدٍ', 
+            present: 'я кушаю, ты кушаешь, он/она/оно кушает, мы кушаем, вы кушаете, они кушают', 
+            past: 'он кушал, она кушала, оно кушало, они кушали', 
+            future: 'я буду кушать, он будет кушать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Будешь кушать? (هل ستأكل؟)', 
+            advancedExample: 'Дети кушают фрукты после обеда. (الأطفال يأكلون الفواكه بعد الغداء)', 
+            notes: 'صيغة مهذبة من "есть" تُستخدم مع الأطفال أو في المواقف المهذبة', 
+            related: 'есть, съесть, питаться', 
+            level: 'مبتدئ', 
+            frequency: 'متوسط',
+            color: 'color-taste' 
+        },
+        { 
+            category: '👅 التذوق', 
+            subcategory: 'الطبخ', 
+            verb: 'готовить', 
+            pronunciation: 'gotovit\'', 
+            translation: 'يطبخ / يحضّر', 
+            verbType: 'متعدٍ', 
+            present: 'я готовлю, ты готовишь, он/она/оно готовит, мы готовим, вы готовите, они готовят', 
+            past: 'он готовил, она готовила, оно готовило, они готовили', 
+            future: 'я буду готовить, он будет готовить', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Мама готовит ужин. (الأم تطبخ العشاء)', 
+            advancedExample: 'Шеф-повар готовит изысканные блюда. (الطباخ يُحضّر أطباقًا فاخرة)', 
+            notes: 'يُستخدم للتعبير عن تحضير الطعام أو الطبخ', 
+            related: 'приготовить, сварить, испечь', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-taste' 
+        }
+    ],
+    touch: [
+        { 
+            category: '✋ اللمس', 
+            subcategory: 'اللمس', 
+            verb: 'трогать', 
+            pronunciation: 'trogat\'', 
+            translation: 'يلمس', 
+            verbType: 'متعدٍ', 
+            present: 'я трогаю, ты трогаешь, он/она/оно трогает, мы трогаем, вы трогаете, они трогают', 
+            past: 'он трогал, она трогала, оно трогало, они трогали', 
+            future: 'я буду трогать, он будет трогать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Не трогай экспонат! (لا تلمس المعروض!)', 
+            advancedExample: 'Мать трогает ребёнка с любовью. (الأم تلمس الطفل بحب)', 
+            notes: 'يُستخدم للتعبير عن اللمس أو التفاعل الجسدي', 
+            related: 'потрогать, касаться, ощупывать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-touch' 
+        },
+        { 
+            category: '✋ اللمس', 
+            subcategory: 'الشعور الجسدي', 
+            verb: 'чувствовать', 
+            pronunciation: 'chuvstvovat\'', 
+            translation: 'يشعر', 
+            verbType: 'متعدٍ/لازم', 
+            present: 'я чувствую, ты чувствуешь, он/она/оно чувствует, мы чувствуем, вы чувствуете, они чувствуют', 
+            past: 'он чувствовал, она чувствовала, оно чувствовало, они чувствовали', 
+            future: 'я буду чувствовать, он будет чувствовать', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я чувствую холод. (أشعر بالبرد)', 
+            advancedExample: 'Она чувствует боль в сердце. (تشعر بألم في القلب)', 
+            notes: 'يُستخدم للتعبير عن الشعور الجسدي أو العاطفي', 
+            related: 'почувствовать, ощущать, испытывать', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-touch' 
+        },
+        { 
+            category: '✋ اللمس', 
+            subcategory: 'الألم والراحة', 
+            verb: 'болеть', 
+            pronunciation: 'bolet\'', 
+            translation: 'يؤلم (عن جزء من الجسم)', 
+            verbType: 'لازم', 
+            present: 'я болею, ты болеешь, он/она/оно болеет, мы болеем, вы болеете, они болеют', 
+            past: 'он болел, она болела, оно болело, они болели', 
+            future: 'я буду болеть, он будет болеть', 
+            aspect: 'غير مكتمل', 
+            case: 'У + Р.п.', 
+            prepositions: 'У', 
+            simpleExample: 'У меня болит голова. (أعاني من صداع في رأسي)', 
+            advancedExample: 'У него болит спина после работы. (يعاني من ألم في ظهره بعد العمل)', 
+            notes: 'يُستخدم مع "У" للتعبير عن الألم في جزء من الجسم', 
+            related: 'заболеть, страдать, мучиться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-touch' 
+        },
+        { 
+            category: '✋ اللمس', 
+            subcategory: 'الألم والراحة', 
+            verb: 'отдыхать', 
+            pronunciation: 'otdykhat\'', 
+            translation: 'يرتاح', 
+            verbType: 'لازم', 
+            present: 'я отдыхаю, ты отдыхаешь, он/она/оно отдыхает, мы отдыхаем, вы отдыхаете, они отдыхают', 
+            past: 'он отдыхал, она отдыхала, оно отдыхало, они отдыхали', 
+            future: 'я буду отдыхать, он будет отдыхать', 
+            aspect: 'غير مكتمل', 
+            case: '-', 
+            prepositions: '', 
+            simpleExample: 'Мы отдыхаем на море. (نرتاح على البحر)', 
+            advancedExample: 'После работы он отдыхает дома. (بعد العمل يرتاح في المنزل)', 
+            notes: 'يُستخدم للتعبير عن الراحة أو الاسترخاء', 
+            related: 'отдохнуть, расслабляться, восстанавливаться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-touch' 
+        }
+    ],
+    emotions: [
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الحب والكراهية', 
+            verb: 'любить', 
+            pronunciation: 'lyubit\'', 
+            translation: 'يحب', 
+            verbType: 'متعدٍ', 
+            present: 'я люблю, ты любишь, он/она/оно любит, мы любим, вы любите, они любят', 
+            past: 'он любил, она любила, оно любило, они любили', 
+            future: 'я буду любить, он будет любить', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Я люблю тебя. (أحبك)', 
+            advancedExample: 'Они любят путешествовать по миру. (يحبون السفر حول العالم)', 
+            notes: 'يُستخدم للتعبير عن الحب أو الميل إلى شيء ما', 
+            related: 'полюбить, обожать, ненавидеть', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-emotions' 
+        },
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الحب والكراهية', 
+            verb: 'нравиться', 
+            pronunciation: 'nravit\'sya', 
+            translation: 'يعجب (شيء يعجب شخصًا)', 
+            verbType: 'انعكاسي', 
+            present: 'мне нравится, тебе нравится, ему/ей/ему нравится, нам нравится, вам нравится, им нравится', 
+            past: 'мне понравилось, тебе понравилось, ему/ей/ему понравилось, нам понравилось, вам понравилось, им понравилось', 
+            future: 'мне будет нравиться, ему будет нравиться', 
+            aspect: 'غير مكتمل', 
+            case: 'Д.п.', 
+            prepositions: '', 
+            simpleExample: 'Мне нравится эта книга. (يعجبني هذا الكتاب)', 
+            advancedExample: 'Ему нравится играть на гитаре. (يعجبه العزف على الجيتار)', 
+            notes: 'فعل انعكاسي يُستخدم للتعبير عن الإعجاب أو الاستمتاع بشيء ما', 
+            related: 'понравиться, любить, восхищаться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-emotions' 
+        },
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الحب والكراهية', 
+            verb: 'ненавидеть', 
+            pronunciation: 'nenavidet\'', 
+            translation: 'يكره', 
+            verbType: 'متعدٍ', 
+            present: 'я ненавижу, ты ненавидишь, он/она/оно ненавидит, мы ненавидим, вы ненавидите, они ненавидят', 
+            past: 'он ненавидел, она ненавидела, оно ненавидело, они ненавидели', 
+            future: 'я буду ненавидеть, он будет ненавидеть', 
+            aspect: 'غير مكتمل', 
+            case: 'В.п.', 
+            prepositions: '', 
+            simpleExample: 'Она ненавидет ложь. (تكراه الكذب)', 
+            advancedExample: 'Он ненавидит несправедливость. (يكراه الظلم)', 
+            notes: 'يُستخدم للتعبير عن الكراهية أو عدم التسامح مع شيء ما', 
+            related: 'возненавидеть, презирать, терпеть', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-emotions' 
+        },
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الفرح والحزن', 
+            verb: 'радоваться', 
+            pronunciation: 'radovat\'sya', 
+            translation: 'يفرح', 
+            verbType: 'انعكاسي', 
+            present: 'я радуюсь, ты радуешься, он/она/оно радуется, мы радуемся, вы радуетесь, они радуются', 
+            past: 'он радовался, она радовалась, оно радовалось, они радовались', 
+            future: 'я буду радоваться, он будет радоваться', 
+            aspect: 'غير مكتمل', 
+            case: 'Д.п.', 
+            prepositions: '', 
+            simpleExample: 'Дети радуются подаркам. (الأطفال يفرحون بالهدايا)', 
+            advancedExample: 'Она радуется успехам сына. (تشعر بالفرح من نجاحات ابنها)', 
+            notes: 'فعل انعكاسي يُستخدم للتعبير عن الفرح أو السعادة', 
+            related: 'обрадоваться, веселиться, ликовать', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-emotions' 
+        },
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الخوف والقلق', 
+            verb: 'бояться', 
+            pronunciation: 'boyat\'sya', 
+            translation: 'يخاف', 
+            verbType: 'انعكاسي', 
+            present: 'я боюсь, ты боишься, он/она/оно боится, мы боимся, вы боитесь, они боятся', 
+            past: 'он боялся, она боялась, оно боялось, они боялись', 
+            future: 'я буду бояться, он будет бояться', 
+            aspect: 'غير مكتمل', 
+            case: 'Р.п.', 
+            prepositions: '', 
+            simpleExample: 'Собака боится громких звуков. (الكلب يخاف من الأصوات العالية)', 
+            advancedExample: 'Она боится темноты. (تخاف من الظلام)', 
+            notes: 'فعل انعكاسي يُستخدم للتعبير عن الخوف أو القلق', 
+            related: 'испугаться, пугаться, волноваться', 
+            level: 'مبتدئ', 
+            frequency: 'عالي',
+            color: 'color-emotions' 
+        },
+        { 
+            category: '❤️ المشاعر', 
+            subcategory: 'الغضب', 
+            verb: 'сердиться', 
+            pronunciation: 'serdit\'sya', 
+            translation: 'يغضب', 
+            verbType: 'انعكاسي', 
+            present: 'я сержусь, ты сердишься, он/она/оно сердится, мы сердимся, вы сердитесь, они сердятся', 
+            past: 'он сердился, она сердилась, оно сердилось, они сердились', 
+            future: 'я буду сердиться, он будет сердиться', 
+            aspect: 'غير مكتمل', 
+            case: 'на + В.п.', 
+            prepositions: 'на', 
+            simpleExample: 'Не сердись на меня. (لا تغضب مني)', 
+            advancedExample: 'Он сердится на несправедливость. (يغضب من الظلم)', 
+            notes: 'فعل انعكاسي يُستخدم للتعبير عن الغضب أو الاستياء', 
+            related: 'рассердиться, злиться, возмущаться', 
+            level: 'متوسط', 
+            frequency: 'متوسط',
+            color: 'color-emotions' 
+        }
+    ]
+};
+
+// إنشاء بيانات المراجعة (أهم 50 فعل)
+verbData.review = [
+    ...verbData.mind.filter(v => v.frequency === 'عالي'),
+    ...verbData.hearing.filter(v => v.frequency === 'عالي'),
+    ...verbData.sight.filter(v => v.frequency === 'عالي'),
+    ...verbData.taste.filter(v => v.frequency === 'عالي'),
+    ...verbData.touch.filter(v => v.frequency === 'عالي'),
+    ...verbData.emotions.filter(v => v.frequency === 'عالي'),
+].slice(0, 50);
+
+// دالة لإنشاء شريحة ملونة
+function createChip(text, type) {
+    let className = 'chip ';
+    switch (type) {
+        case 'level':
+            if (text === 'مبتدئ') className += 'chip-beginner';
+            else if (text === 'متوسط') className += 'chip-intermediate';
+            else className += 'chip-advanced';
+            break;
+        case 'freq':
+            if (text === 'عالي') className += 'chip-high';
+            else if (text === 'متوسط') className += 'chip-medium';
+            else className += 'chip-low';
+            break;
+        case 'aspect':
+            if (text === 'مكتمل') className += 'perfective';
+            else className += 'imperfective';
+            break;
+    }
+    return `<span class="${className}">${text}</span>`;
+}
+
+// دالة لملء الجداول
+function populateTable(tabId, data) {
+    const tableBody = document.querySelector(`#${tabId} tbody`);
+    if (!tableBody) return;
+    
+    tableBody.innerHTML = '';
+    
+    data.forEach((verb, index) => {
+        const row = document.createElement('tr');
+        row.className = verb.color;
+        
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${verb.category}</td>
+            <td>${verb.subcategory}</td>
+            <td class="russian-verb">${verb.verb}</td>
+            <td class="pronunciation">${verb.pronunciation}</td>
+            <td class="translation-cell">${verb.translation}</td>
+            <td>${verb.verbType}</td>
+            <td>${verb.present}</td>
+            <td>${verb.past}</td>
+            <td>${verb.future}</td>
+            <td class="aspect-cell">${createChip(verb.aspect, 'aspect')}</td>
+            <td>${verb.case}</td>
+            <td>${verb.prepositions}</td>
+            <td class="example-cell">${verb.simpleExample}</td>
+            <td class="example-cell advanced-example">${verb.advancedExample}</td>
+            <td class="notes-cell">${verb.notes}</td>
+            <td>${verb.related}</td>
+            <td>${createChip(verb.level, 'level')}</td>
+            <td>${createChip(verb.frequency, 'freq')}</td>
+        `;
+        
+        tableBody.appendChild(row);
+    });
+}
+
+// دالة لفتح التبويب
+function openTab(evt, tabName) {
+    // إخفاء جميع محتويات التبويبات
+    const tabContents = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].style.display = "none";
+    }
+    
+    // إزالة الفئة النشطة من جميع أزرار التبويب
+    const tabButtons = document.getElementsByClassName("tab-button");
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].className = tabButtons[i].className.replace(" active", "");
+    }
+    
+    // إظهار التبويب الحالي وإضافة الفئة "active"
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+    
+    // إعادة تعيين البحث
+    document.getElementById('searchInput').value = '';
+    filterTable();
+}
+
+// دالة للتصفية
+function filterTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toUpperCase();
+    const activeTabId = document.querySelector('.tab-content.active').id;
+    const table = document.getElementById(`${activeTabId}Table`);
+    if (!table) return;
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) { // Start from 1 to skip header
+        let rowVisible = false;
+        const tds = tr[i].getElementsByTagName("td");
+        for (let j = 0; j < tds.length; j++) {
+            const td = tds[j];
+            if (td) {
+                if (td.textContent.toUpperCase().indexOf(filter) > -1) {
+                    rowVisible = true;
+                    break;
+                }
+            }
+        }
+        tr[i].style.display = rowVisible ? "" : "none";
+    }
+}
+
+// دالة للفرز
+function sortTable(n, tableId) {
+    var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+    table = document.getElementById(tableId);
+    switching = true;
+    dir = "asc"; 
+    while (switching) {
+        switching = false;
+        rows = table.rows;
+        for (i = 1; i < (rows.length - 1); i++) {
+            shouldSwitch = false;
+            x = rows[i].getElementsByTagName("TD")[n];
+            y = rows[i + 1].getElementsByTagName("TD")[n];
+            if (dir == "asc") {
+                if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                    shouldSwitch = true;
+                    break;
+                }
+            } else if (dir == "desc") {
+                if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                    shouldSwitch = true;
+                    break;
+                }
+            }
+        }
+        if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+            switchcount ++;
+        } else {
+            if (switchcount == 0 && dir == "asc") {
+                dir = "desc";
+                switching = true;
+            }
+        }
+    }
+}
+
+// دالة لتحديث الإحصائيات
+function updateStats() {
+    const allVerbs = [
+        ...verbData.mind,
+        ...verbData.hearing,
+        ...verbData.sight,
+        ...verbData.smell,
+        ...verbData.taste,
+        ...verbData.touch,
+        ...verbData.emotions
+    ];
+    
+    document.getElementById('totalVerbs').textContent = allVerbs.length;
+    document.getElementById('highFreq').textContent = allVerbs.filter(v => v.frequency === 'عالي').length;
+    document.getElementById('beginnerLevel').textContent = allVerbs.filter(v => v.level === 'مبتدئ').length;
+}
+
+// عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', (event) => {
+    // ملء جميع الجداول
+    populateTable('mind', verbData.mind);
+    populateTable('hearing', verbData.hearing);
+    populateTable('sight', verbData.sight);
+    populateTable('smell', verbData.smell);
+    populateTable('taste', verbData.taste);
+    populateTable('touch', verbData.touch);
+    populateTable('emotions', verbData.emotions);
+    populateTable('review', verbData.review);
+    
+    // تحديث الإحصائيات
+    updateStats();
+    
+    // تفعيل أول تبويب
+    document.querySelector('.tab-button').click();
+});
+</script>
+
+</body>
+</html>
